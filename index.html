@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071525">
+<title>The Hidden Science of Water | CHEM 370</title>
+<style>
+:root{
+  --bg:#071525;--panel:#0d2034;--panel2:#102941;--ink:#edf8ff;--muted:#a9c1d2;
+  --cyan:#55e3ef;--blue:#68aaff;--violet:#b5a0ff;--line:rgba(160,215,245,.16);
+  --good:#7ce2b1;--bad:#ff9eaa;--shadow:0 24px 70px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123858 0,transparent 38%),radial-gradient(ellipse at 0% 40%,#102b43 0,transparent 35%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+button{font:inherit}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,21,37,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:.88rem}
+.brand span{color:var(--cyan)}
+.nav-links{display:flex;gap:22px;color:var(--muted);font-size:.86rem}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 11px;border-radius:10px}
+.hero{min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:78px 0 66px}
+.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.19em;font-size:.73rem;font-weight:800}
+h1{font-size:clamp(2.8rem,6.5vw,5.7rem);line-height:.99;letter-spacing:-.055em;margin:18px 0 24px}
+h1 span{color:var(--cyan);text-shadow:0 0 35px #55e3ef42}
+.lead{font-size:1.1rem;color:var(--muted);max-width:590px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:750;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:linear-gradient(110deg,var(--cyan),#82bfff);color:#061725;box-shadow:0 8px 28px #55e3ef2b}
+.btn-secondary{background:#ffffff09;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero-art{min-height:360px;display:grid;place-items:center;position:relative;overflow:hidden}
+.orbit{position:absolute;width:min(340px,80vw);aspect-ratio:1;border:1px solid #55e3ef35;border-radius:50%;animation:spin 24s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:9px;height:9px;background:var(--cyan);border-radius:50%;box-shadow:0 0 18px var(--cyan)}
+.orbit:before{top:18%;left:14%}.orbit:after{bottom:13%;right:18%;background:var(--violet);box-shadow:0 0 18px var(--violet)}
+.molecule{position:relative;width:260px;height:230px;filter:drop-shadow(0 0 35px #55e3ef30);animation:float 5s ease-in-out infinite}
+.bond{position:absolute;height:13px;background:linear-gradient(90deg,#a8cde0,#e7f8ff);border-radius:20px;transform-origin:left center;z-index:1;box-shadow:0 0 12px #9cdfff55}
+.bond.one{width:112px;left:126px;top:110px;transform:rotate(-25deg)}
+.bond.two{width:112px;left:126px;top:110px;transform:rotate(25deg)}
+.atom{position:absolute;border-radius:50%;z-index:2;display:grid;place-items:center;font-weight:900}
+.oxygen{width:94px;height:94px;left:82px;top:65px;background:radial-gradient(circle at 30% 25%,#ffb4a9,#e75b70 55%,#8b203f);box-shadow:inset -10px -12px 20px #65152d88,0 0 38px #ff6a7c75}
+.hydrogen{width:54px;height:54px;background:radial-gradient(circle at 30% 25%,#fff,#8bcce8 80%);color:#17324a;box-shadow:inset -7px -8px 12px #3d789a55,0 0 24px #8ddfff66}
+.hydrogen.left{left:8px;top:28px}.hydrogen.right{right:8px;top:158px}
+.art-label{position:absolute;bottom:10px;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+section{padding:74px 0;scroll-margin-top:80px}
+.section-head{max-width:720px;margin-bottom:34px}
+.kicker{color:var(--cyan);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;letter-spacing:-.035em;margin:10px 0 12px}
+.section-head p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#102941dd,#0b1c2e);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.card h3{margin:9px 0 8px;font-size:1.12rem}
+.card p{color:var(--muted);margin:0}
+.icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#55e3ef16;color:var(--cyan);font-size:1.3rem}
+.stat{font-size:2.1rem;font-weight:850;letter-spacing:-.04em;color:var(--cyan);margin:8px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.visual-panel{background:linear-gradient(145deg,#112d46,#0b1d30);border:1px solid var(--line);border-radius:24px;padding:26px;min-height:280px;position:relative;overflow:hidden}
+.visual-panel h3{margin-top:0}
+.callout{border-left:3px solid var(--cyan);padding:12px 16px;background:#55e3ef0b;border-radius:0 12px 12px 0;color:var(--muted);margin-top:18px}
+.fact{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border:0}
+.fact strong{color:var(--cyan);min-width:100px}
+.ice-stage{height:170px;display:flex;align-items:center;justify-content:center;gap:15px;position:relative}
+.ice-cube{width:105px;height:105px;border:1px solid #a8edff;border-radius:20px;background:linear-gradient(135deg,#b4f2ff55,#428bb355);transform:rotate(12deg);box-shadow:inset 0 0 25px #baf5ff44,0 0 28px #55e3ef28;display:grid;place-items:center;color:#e8fbff;font-size:2rem}
+.water-drop{width:75px;height:95px;background:linear-gradient(145deg,#83eaffaa,#247acb66);border:1px solid #9ceaff;border-radius:55% 45% 58% 42% / 65% 65% 35% 35%;transform:rotate(45deg);display:grid;place-items:center;color:white;font-size:1.3rem}
+.toggle-row{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.choice{padding:9px 14px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);border-radius:999px;cursor:pointer}
+.choice.active{background:#55e3ef20;border-color:var(--cyan);color:var(--cyan)}
+.dynamic-box{padding:18px;border-radius:16px;background:#061525;border:1px solid var(--line);min-height:95px;color:var(--muted)}
+.equation{font-family:Georgia,serif;font-size:clamp(1.15rem,2.5vw,1.75rem);color:#fff;text-align:center;padding:18px 8px;overflow-wrap:anywhere}
+.equation small{display:block;font-family:inherit;color:var(--muted);font-size:.78rem;margin-top:8px}
+.ion-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.ion{border:1px solid #55e3ef55;background:#55e3ef12;color:#dffaff;border-radius:16px;padding:13px 16px;font-weight:800;min-width:88px;text-align:center}
+.ion.plus{border-color:#b5a0ff88;background:#b5a0ff16}
+.arrow{color:var(--cyan);font-size:1.4rem}
+.pulse{animation:pulse 1.8s infinite}
+.role-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:#ffffff06}
+.role-card .tag{font-size:.72rem;color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.quiz{max-width:780px}
+.question{font-size:1.18rem;font-weight:750;margin:0 0 15px}
+.answers{display:grid;gap:9px}
+.answer{padding:12px 15px;text-align:left;border-radius:12px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);cursor:pointer}
+.answer:hover{border-color:var(--cyan)}
+.answer.correct{border-color:var(--good);background:#7ce2b115}
+.answer.wrong{border-color:var(--bad);background:#ff9eaa15}
+.feedback{min-height:28px;margin:14px 0;color:var(--muted)}
+.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.progress{height:5px;background:#ffffff12;border-radius:99px;overflow:hidden;margin:18px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
+footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);font-size:.85rem}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}
+.reveal.show{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #55e3ef08,0 0 28px #55e3ef35}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:60px}.hero-art{min-height:300px}.grid{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px;background:#091a2b;flex-direction:column;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.menu-btn{display:block}}
+@media(max-width:520px){.container{width:min(100% - 28px,1120px)}.grid{grid-template-columns:1fr}.hero{min-height:auto}.hero-art{min-height:260px}.molecule{transform:scale(.85)}section{padding:55px 0}.card,.visual-panel{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.lab-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}
+input[type=range]{width:min(100%,360px);accent-color:var(--cyan);cursor:pointer}
+.range-value{font-size:1.1rem;font-weight:850;color:var(--cyan);min-width:75px}
+.molecule-lab{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.network{min-height:210px;display:grid;place-items:center;position:relative}
+.network svg{width:min(100%,360px);height:auto;overflow:visible}
+.network line{stroke:#8bdff0;stroke-width:4;stroke-linecap:round;stroke-dasharray:7 7;opacity:.9}
+.network circle{stroke:#d8f7ff;stroke-width:2}
+.network text{fill:#092033;font-weight:900;font-size:13px}
+.atom-info{min-height:125px;padding:18px;border:1px solid var(--line);background:#061525;border-radius:16px;color:var(--muted)}
+.atom-pick{cursor:pointer;transition:filter .2s}
+.atom-pick:hover{filter:drop-shadow(0 0 9px var(--cyan))}
+.progress-dots{display:flex;gap:7px;margin:12px 0}
+.progress-dots span{width:8px;height:8px;border-radius:50%;background:#ffffff25}
+.progress-dots span.on{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+@media(max-width:700px){.molecule-lab{grid-template-columns:1fr}}
+
+
+.interaction-stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin:18px 0}
+.species{border:1px solid var(--line);background:#061525;border-radius:16px;padding:18px;text-align:center;min-height:130px;display:grid;place-items:center}
+.species .formula{font-size:1.65rem;font-weight:850;color:#fff}
+.species small{color:var(--muted)}
+.proton{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#b5a0ff;color:#10132b;font-weight:900;box-shadow:0 0 20px #b5a0ff55;margin:0 5px}
+.transfer-track{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:14px 0}
+.transfer-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .8s ease}
+.flash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flashcard{min-height:145px;perspective:800px;cursor:pointer}
+.flash-inner{position:relative;min-height:145px;transform-style:preserve-3d;transition:transform .55s}
+.flashcard.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:17px;padding:18px;background:linear-gradient(145deg,#112d46,#0b1d30);display:flex;flex-direction:column;justify-content:center}
+.flash-back{transform:rotateY(180deg);background:#102b3d}
+.flash-face strong{color:var(--cyan);font-size:1.05rem}
+.flash-face small{color:var(--muted);margin-top:8px}
+@media(max-width:700px){.interaction-stage{grid-template-columns:1fr}.flash-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<nav>
+ <div class="container nav-inner">
+  <a class="brand" href="#home">H₂O<span>.</span> LAB <span style="color:#a9c1d2;font-weight:500;letter-spacing:0"> / CHEM 370</span></a>
+  <div class="nav-links" id="navLinks">
+   <a href="#intro">Introduction</a><a href="#structure">Structure</a><a href="#lab">Mini-lab</a><a href="#proton-lab">Proton lab</a><a href="#flashcards">Flashcards</a><a href="#ionization">Self-ionization</a><a href="#acidbase">Acid or base?</a><a href="#quiz">Quiz</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+ </div>
+</nav>
+
+<main>
+<header class="container hero" id="home">
+ <div>
+  <div class="eyebrow">CHEM 370 · Sections 7.1 &amp; 7.2</div>
+  <h1>The hidden<br>science of <span>water.</span></h1>
+  <p class="lead">More than a solvent. Explore the molecular properties that make water essential to chemistry — from hydrogen bonding to its surprising acid–base behavior.</p>
+  <div class="actions">
+   <a class="btn btn-primary" href="#intro">Start exploring <span>↓</span></a>
+   <a class="btn btn-secondary" href="#quiz">Take the challenge</a>
+  </div>
+ </div>
+ <div class="hero-art" aria-label="Illustration of a water molecule">
+  <div class="orbit"></div>
+  <div class="molecule">
+   <div class="bond one"></div><div class="bond two"></div>
+   <div class="atom oxygen">O</div><div class="atom hydrogen left">H</div><div class="atom hydrogen right">H</div>
+  </div>
+  <div class="art-label">One molecule · remarkable behavior</div>
+ </div>
+</header>
+
+<section id="intro">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">01 / Section 7.1</div>
+   <h2>Why does water matter?</h2>
+   <p>Water is a widely available medium for inorganic reactions. It is also a solvent for which a large amount of accurate physicochemical data is available.</p>
+  </div>
+  <div class="grid">
+   <article class="card reveal"><div class="icon">◎</div><div class="stat">~55 M</div><h3>Water is highly concentrated</h3><p>Pure liquid water is approximately 55 mol dm⁻³ — a fact that is easy to overlook in aqueous chemistry.</p></article>
+   <article class="card reveal"><div class="icon">⌁</div><h3>A key reaction medium</h3><p>Water is used as a medium for many inorganic reactions because it is readily available.</p></article>
+   <article class="card reveal"><div class="icon">⌕</div><h3>Reliable data</h3><p>Aqueous solutions have abundant accurate physicochemical data compared with many non-aqueous solutions.</p></article>
+  </div>
+  <div class="callout reveal"><strong>Key idea:</strong> This chapter focuses on equilibria in aqueous solutions. The book notes that the activity of water is conventionally taken as unity.</div>
+ </div>
+</section>
+
+<section id="structure">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">02 / Section 7.2</div>
+   <h2>The structure behind water’s properties.</h2>
+   <p>Hydrogen bonding between water molecules helps explain the unusual behavior of ice and several important physical properties of water.</p>
+  </div>
+  <div class="two-col">
+   <div class="visual-panel reveal">
+    <h3>Ice vs. liquid water</h3>
+    <p class="muted">Select a state to explore the density story.</p>
+    <div class="ice-stage" id="stateVisual">
+     <div class="ice-cube">ICE</div><div class="water-drop">H₂O</div>
+    </div>
+    <div class="toggle-row">
+     <button class="choice active" data-state="ice">Ice</button>
+     <button class="choice" data-state="liquid">Liquid water</button>
+    </div>
+    <div class="dynamic-box" id="stateText" aria-live="polite">Ice has an open, hydrogen-bonded structure. This makes ordinary ice less dense than liquid water.</div>
+   </div>
+   <div class="visual-panel reveal">
+    <h3>Hydrogen bonding</h3>
+    <div class="fact"><strong>3D network</strong><span class="muted">Ordinary ice forms an extended three-dimensional structure.</span></div>
+    <div class="fact"><strong>4 bonds</strong><span class="muted">Each oxygen is involved in four hydrogen bonds.</span></div>
+    <div class="fact"><strong>~25 kJ mol⁻¹</strong><span class="muted">Approximate strength of a hydrogen bond in ice or water.</span></div>
+    <div class="callout">Hydrogen bonds are continually formed and broken in liquid water.</div>
+   </div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+   <article class="card reveal"><div class="stat">0.92</div><h3>Ice density</h3><p>Ordinary ice has a density of about 0.92 g cm⁻³.</p></article>
+   <article class="card reveal"><div class="stat">277 K</div><h3>Maximum density</h3><p>Water reaches its maximum density at approximately 277 K.</p></article>
+   <article class="card reveal"><div class="stat">10⁻¹² s</div><h3>Molecular lifetime</h3><p>The lifetime of a given water molecule in bulk liquid is approximately 10⁻¹² seconds.</p></article>
+  </div>
+  <p class="muted" style="font-size:.83rem;margin-top:14px">As described in Section 7.2: when ice melts, its lattice partly collapses and density increases. Above 277 K, thermal expansion becomes dominant and density decreases as temperature rises.</p>
+ </div>
+</section>
+
+
+<section id="lab">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">Interactive mini-lab</div>
+   <h2>Explore water molecule by molecule.</h2>
+   <p>Try the controls. Tap the atoms, build a hydrogen-bond network, and explore how temperature changes water density.</p>
+  </div>
+  <div class="two-col">
+   <div class="visual-panel reveal">
+    <h3>Tap an atom to inspect it</h3>
+    <div class="molecule-lab">
+     <div class="network">
+      <svg viewBox="0 0 320 220" role="img" aria-label="Interactive water molecule diagram">
+       <line x1="145" y1="105" x2="83" y2="55"/><line x1="145" y1="105" x2="207" y2="55"/>
+       <circle class="atom-pick" data-atom="oxygen" cx="145" cy="105" r="39" fill="#e75b70"/>
+       <circle class="atom-pick" data-atom="hydrogen" cx="83" cy="55" r="23" fill="#a8e7ff"/>
+       <circle class="atom-pick" data-atom="hydrogen" cx="207" cy="55" r="23" fill="#a8e7ff"/>
+       <text x="145" y="110" text-anchor="middle">O</text><text x="83" y="60" text-anchor="middle">H</text><text x="207" y="60" text-anchor="middle">H</text>
+      </svg>
+     </div>
+     <div class="atom-info" id="atomInfo" aria-live="polite"><strong style="color:var(--cyan)">Choose an atom</strong><br>Tap O or H in the diagram to reveal its role in a water molecule.</div>
+    </div>
+   </div>
+   <div class="visual-panel reveal">
+    <h3>Build a hydrogen-bond network</h3>
+    <p class="muted">Each tap adds another water molecule to the conceptual network.</p>
+    <div class="network" id="bondNetwork">
+     <svg viewBox="0 0 320 180" aria-label="Hydrogen bond network">
+      <line x1="75" y1="70" x2="160" y2="110"/><line x1="160" y1="110" x2="245" y2="70"/>
+      <circle cx="75" cy="70" r="25" fill="#e75b70"/><circle cx="160" cy="110" r="25" fill="#e75b70"/><circle cx="245" cy="70" r="25" fill="#e75b70"/>
+      <text x="75" y="75" text-anchor="middle">O</text><text x="160" y="115" text-anchor="middle">O</text><text x="245" y="75" text-anchor="middle">O</text>
+     </svg>
+    </div>
+    <div class="lab-controls">
+     <button class="btn btn-primary" id="addBond">＋ Add molecule</button>
+     <button class="btn btn-secondary" id="resetBond">Reset</button>
+    </div>
+    <p class="muted" id="bondCount" aria-live="polite">3 water molecules in this model.</p>
+   </div>
+  </div>
+  <div class="visual-panel reveal" style="margin-top:18px">
+   <h3>Temperature &amp; density explorer</h3>
+   <p class="muted">Move the slider and observe the qualitative trend described in Section 7.2.</p>
+   <div class="lab-controls">
+    <label for="tempRange">Temperature</label>
+    <input id="tempRange" type="range" min="273" max="373" value="273" step="1">
+    <output class="range-value" id="tempValue">273 K</output>
+   </div>
+   <div class="two-col">
+    <div class="dynamic-box">
+     <div class="kicker">What happens?</div>
+     <h3 id="tempHeading" style="margin:8px 0">Melting point</h3>
+     <p id="tempDescription" class="muted">At 273 K, ice melts. Its open lattice partly collapses, allowing water molecules to occupy some of the spaces.</p>
+    </div>
+    <div class="dynamic-box">
+     <div class="kicker">Density trend</div>
+     <svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Schematic density of water versus temperature">
+      <path d="M25 15 V120 H340" fill="none" stroke="#7897aa" stroke-width="1.5"/>
+      <path d="M28 90 C65 50 105 28 145 25 S255 55 335 105" fill="none" stroke="#55e3ef" stroke-width="3"/>
+      <line id="tempMarker" x1="28" y1="90" x2="28" y2="120" stroke="#b5a0ff" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle id="tempDot" cx="28" cy="90" r="6" fill="#b5a0ff" stroke="#fff" stroke-width="2"/>
+      <text x="25" y="140" fill="#a9c1d2" font-size="10">273 K</text><text x="145" y="140" fill="#a9c1d2" font-size="10">277 K</text><text x="310" y="140" fill="#a9c1d2" font-size="10">373 K</text>
+     </svg>
+     <p class="muted" style="font-size:.78rem">Schematic trend, not experimental scale. Maximum density occurs near 277 K.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="ionization">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">03 / Section 7.2</div>
+   <h2>Water can ionize itself.</h2>
+   <p>Water undergoes self-ionization, also called <strong>autoprotolysis</strong>. Only a very small extent of water molecules form ions.</p>
+  </div>
+  <div class="two-col">
+   <div class="visual-panel reveal">
+    <h3>Watch the equilibrium</h3>
+    <div class="equation">2 H₂O (l) ⇌ H₃O⁺ (aq) + OH⁻ (aq)</div>
+    <div class="ion-row">
+     <div class="ion">H₂O</div><div class="ion">H₂O</div><div class="arrow">⇌</div><div class="ion plus pulse">H₃O⁺</div><div class="ion">OH⁻</div>
+    </div>
+    <button class="btn btn-primary" id="ionBtn">Reveal what happens</button>
+    <div class="dynamic-box" id="ionText" style="margin-top:15px" aria-live="polite">Press the button to see why the equilibrium lies strongly to the left.</div>
+   </div>
+   <div class="visual-panel reveal">
+    <h3>The ionization constant</h3>
+    <div class="equation">K<sub>w</sub> = [H₃O⁺][OH⁻]</div>
+    <div class="stat" style="text-align:center">1.00 × 10⁻¹⁴</div>
+    <p class="muted" style="text-align:center">At 298 K</p>
+    <div class="callout">The very small value of K<sub>w</sub> shows that the equilibrium strongly favors water molecules rather than ions.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="acidbase">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">04 / Section 7.2</div>
+   <h2>Is water an acid or a base?</h2>
+   <p>It can be both. According to the Brønsted definition, an acid donates a proton (H⁺), while a base accepts a proton.</p>
+  </div>
+  <div class="two-col">
+   <div class="visual-panel reveal">
+    <h3>Choose a reaction</h3>
+    <div class="toggle-row">
+     <button class="choice active" data-reaction="hcl">Water + HCl</button>
+     <button class="choice" data-reaction="nh3">Water + NH₃</button>
+    </div>
+    <div class="dynamic-box" id="reactionText" aria-live="polite">
+     <div class="equation">HCl + H₂O ⇌ H₃O⁺ + Cl⁻</div>
+     <strong>Water acts as a Brønsted base.</strong><br>It accepts a proton from HCl, forming H₃O⁺.
+    </div>
+   </div>
+   <div class="visual-panel reveal">
+    <h3>Remember the difference</h3>
+    <div class="role-card">
+     <div class="tag">Brønsted acid</div>
+     <h3>Proton donor</h3>
+     <p class="muted">A species that gives away H⁺.</p>
+    </div>
+    <div class="role-card" style="margin-top:12px">
+     <div class="tag">Brønsted base</div>
+     <h3>Proton acceptor</h3>
+     <p class="muted">A species that accepts H⁺.</p>
+    </div>
+   </div>
+  </div>
+  <div class="callout reveal"><strong>Takeaway:</strong> Water’s role depends on the substance it reacts with. With HCl, water accepts a proton. With NH₃, water donates a proton.</div>
+ </div>
+</section>
+
+
+<section id="proton-lab">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">06 / Proton transfer challenge</div>
+   <h2>Predict it. Then reveal it.</h2>
+   <p>Become the chemist: decide whether water donates or accepts a proton before you reveal what happens in each reaction.</p>
+  </div>
+  <div class="visual-panel reveal">
+   <div class="quiz-footer"><h3 style="margin:0">Reaction simulator</h3><span class="muted" id="reactionStep">Scenario 1 of 2</span></div>
+   <div class="toggle-row">
+    <button class="choice active" data-scenario="0">Scenario 1 · HCl + H₂O</button>
+    <button class="choice" data-scenario="1">Scenario 2 · NH₃ + H₂O</button>
+   </div>
+   <div class="interaction-stage">
+    <div class="species"><small>Reactants</small><div class="formula" id="reactants">HCl + H₂O</div><small id="reactantHint">A strong acid meets water</small></div>
+    <div class="species"><small>Products</small><div class="formula" id="products">?</div><small id="productHint">Reveal the proton transfer</small></div>
+   </div>
+   <p class="question" id="predictQuestion">In this reaction, does water donate or accept H⁺?</p>
+   <div class="toggle-row" id="predictionChoices">
+    <button class="choice" data-predict="donates">Water donates H⁺</button>
+    <button class="choice" data-predict="accepts">Water accepts H⁺</button>
+   </div>
+   <div class="transfer-track"><span id="transferBar"></span></div>
+   <div class="dynamic-box" id="transferFeedback" aria-live="polite">Choose your prediction first, then reveal the reaction.</div>
+   <div class="lab-controls">
+    <button class="btn btn-primary" id="revealTransfer" disabled>Reveal reaction</button>
+    <button class="btn btn-secondary" id="nextScenario">Next scenario →</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="flashcards">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">07 / Quick revision</div>
+   <h2>Tap to reveal the science.</h2>
+   <p>Use these quick cards to check the key facts from Sections 7.1 and 7.2.</p>
+  </div>
+  <div class="flash-grid reveal">
+   <div class="flashcard" tabindex="0" role="button" aria-label="Flip flashcard: autoprotolysis" aria-pressed="false"><div class="flash-inner"><div class="flash-face"><strong>Autoprotolysis</strong><small>Tap to reveal</small></div><div class="flash-face flash-back"><strong>Self-ionization of water</strong><small>2H₂O ⇌ H₃O⁺ + OH⁻</small></div></div></div>
+   <div class="flashcard" tabindex="0" role="button" aria-label="Flip flashcard: Brønsted acid" aria-pressed="false"><div class="flash-inner"><div class="flash-face"><strong>Brønsted acid</strong><small>Tap to reveal</small></div><div class="flash-face flash-back"><strong>Proton donor</strong><small>It gives away H⁺.</small></div></div></div>
+   <div class="flashcard" tabindex="0" role="button" aria-label="Flip flashcard: Brønsted base" aria-pressed="false"><div class="flash-inner"><div class="flash-face"><strong>Brønsted base</strong><small>Tap to reveal</small></div><div class="flash-face flash-back"><strong>Proton acceptor</strong><small>It accepts H⁺.</small></div></div></div>
+   <div class="flashcard" tabindex="0" role="button" aria-label="Flip flashcard: water concentration" aria-pressed="false"><div class="flash-inner"><div class="flash-face"><strong>Pure water</strong><small>Tap to reveal</small></div><div class="flash-face flash-back"><strong>About 55 M</strong><small>Approximately 55 mol dm⁻³.</small></div></div></div>
+   <div class="flashcard" tabindex="0" role="button" aria-label="Flip flashcard: maximum density" aria-pressed="false"><div class="flash-inner"><div class="flash-face"><strong>Maximum density</strong><small>Tap to reveal</small></div><div class="flash-face flash-back"><strong>277 K</strong><small>Water reaches its maximum density near 277 K.</small></div></div></div>
+   <div class="flashcard" tabindex="0" role="button" aria-label="Flip flashcard: hydrogen bonding" aria-pressed="false"><div class="flash-inner"><div class="flash-face"><strong>Hydrogen bonding in ice</strong><small>Tap to reveal</small></div><div class="flash-face flash-back"><strong>3D network</strong><small>Each oxygen is involved in four hydrogen bonds.</small></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">05 / Knowledge check</div>
+   <h2>Think you know water?</h2>
+   <p>Test what you have learned. Choose one answer for each question and see your result.</p>
+  </div>
+  <div class="card quiz reveal">
+   <div class="quiz-footer"><span class="muted" id="qCount">Question 1 of 5</span><span class="muted" id="scoreLabel">Score: 0</span></div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <p class="question" id="question">What is the approximate molarity of pure liquid water?</p>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback" aria-live="polite"></div>
+   <div class="quiz-footer"><span class="muted" id="explanation"></span><button class="btn btn-primary" id="nextBtn" disabled>Next question →</button></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <span><strong>THE HIDDEN SCIENCE OF WATER</strong> · CHEM 370</span>
+  <span>Based on Chapter 7, Sections 7.1–7.2 · Educational presentation</span>
+ </div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+document.querySelectorAll('[data-state]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
+  const ice=btn.dataset.state==='ice';
+  document.getElementById('stateVisual').innerHTML=ice
+   ? '<div class="ice-cube">ICE</div><div class="water-drop">H₂O</div>'
+   : '<div class="water-drop" style="width:90px;height:110px">H₂O</div><div class="water-drop" style="width:62px;height:78px;opacity:.65">H₂O</div>';
+  document.getElementById('stateText').textContent=ice
+   ? 'Ice has an open, hydrogen-bonded structure. This makes ordinary ice less dense than liquid water.'
+   : 'When ice melts, part of its open lattice collapses. Water molecules can occupy some of the spaces, so density increases.';
+ });
+});
+
+document.getElementById('ionBtn').addEventListener('click',()=>{
+ const el=document.getElementById('ionText');
+ el.textContent='Only a very small fraction of water molecules ionize. The equilibrium lies strongly to the left, which is why Kw is only 1.00 × 10⁻¹⁴ at 298 K.';
+});
+
+const reactionText=document.getElementById('reactionText');
+document.querySelectorAll('[data-reaction]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-reaction]').forEach(b=>b.classList.toggle('active',b===btn));
+  if(btn.dataset.reaction==='hcl'){
+   reactionText.innerHTML='<div class="equation">HCl + H₂O ⇌ H₃O⁺ + Cl⁻</div><strong>Water acts as a Brønsted base.</strong><br>It accepts a proton from HCl. HCl is the proton donor.';
+  }else{
+   reactionText.innerHTML='<div class="equation">NH₃ + H₂O ⇌ NH₄⁺ + OH⁻</div><strong>Water acts as a Brønsted acid.</strong><br>It donates a proton to NH₃. Ammonia is the proton acceptor.';
+  }
+ });
+});
+
+const questions=[
+ {q:'What is the approximate molarity of pure liquid water?',a:['0.55 M','5.5 M','55 M','550 M'],c:2,e:'Pure water is approximately 55 mol dm⁻³.'},
+ {q:'What makes the structure of ordinary ice rigid?',a:['Ionic bonds','Intermolecular hydrogen bonds','Metallic bonds','Covalent bonds between water molecules'],c:1,e:'Hydrogen bonds connect water molecules in an extended 3D network.'},
+ {q:'What is the approximate density of ordinary ice?',a:['0.92 g cm⁻³','1.50 g cm⁻³','2.00 g cm⁻³','1.00 g cm⁻³'],c:0,e:'The open structure of ice gives it a density of about 0.92 g cm⁻³.'},
+ {q:'What is the value of Kw at 298 K?',a:['1.00 × 10⁻⁷','1.00 × 10⁻¹⁴','14.00','1.00 × 10¹⁴'],c:1,e:'Kw = [H₃O⁺][OH⁻] = 1.00 × 10⁻¹⁴ at 298 K.'},
+ {q:'When water reacts with NH₃, water acts as a…',a:['Brønsted base','Brønsted acid','Neutral salt','Strong acid only'],c:1,e:'Water donates H⁺ to NH₃, so water acts as a Brønsted acid.'}
+];
+let current=0,score=0,answered=false;
+const questionEl=document.getElementById('question'),answersEl=document.getElementById('answers');
+const feedbackEl=document.getElementById('feedback'),explanationEl=document.getElementById('explanation');
+const nextBtn=document.getElementById('nextBtn');
+function renderQuestion(){
+ answered=false;const q=questions[current];
+ document.getElementById('qCount').textContent=`Question ${current+1} of ${questions.length}`;
+ document.getElementById('scoreLabel').textContent=`Score: ${score}`;
+ document.getElementById('progressBar').style.width=`${current/questions.length*100}%`;
+ questionEl.textContent=q.q;answersEl.innerHTML='';feedbackEl.textContent='';explanationEl.textContent='';
+ nextBtn.disabled=true;nextBtn.textContent=current===questions.length-1?'See my result':'Next question →';
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement('button');b.className='answer';b.textContent=answer;
+  b.addEventListener('click',()=>selectAnswer(i));answersEl.appendChild(b);
+ });
+}
+function selectAnswer(index){
+ if(answered)return;answered=true;const q=questions[current];const buttons=[...answersEl.children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');if(i===index&&i!==q.c)b.classList.add('wrong')});
+ if(index===q.c){score++;feedbackEl.textContent='Correct! Well done.';feedbackEl.style.color='var(--good)'}
+ else{feedbackEl.textContent='Not quite. The correct answer is highlighted.';feedbackEl.style.color='var(--bad)'}
+ explanationEl.textContent=q.e;document.getElementById('scoreLabel').textContent=`Score: ${score}`;
+ document.getElementById('progressBar').style.width=`${(current+1)/questions.length*100}%`;
+ nextBtn.disabled=false;
+}
+nextBtn.addEventListener('click',()=>{
+ if(!answered)return;
+ if(current<questions.length-1){current++;renderQuestion()}
+ else{
+  questionEl.textContent=`You scored ${score} out of ${questions.length}!`;
+  answersEl.innerHTML='';feedbackEl.textContent=score===5?'Excellent — you mastered the key ideas!':'Great effort! Review the sections and try again.';
+  explanationEl.textContent='';nextBtn.textContent='Try again';nextBtn.disabled=false;
+  document.getElementById('qCount').textContent='Challenge complete';
+  nextBtn.onclick=()=>{current=0;score=0;nextBtn.onclick=null;renderQuestion()};
+ }
+});
+renderQuestion();
+
+
+// Interactive atom explorer
+document.querySelectorAll('.atom-pick').forEach(atom=>{
+ atom.addEventListener('click',()=>{
+  const info=document.getElementById('atomInfo');
+  info.innerHTML=atom.dataset.atom==='oxygen'
+   ? '<strong style="color:var(--cyan)">Oxygen (O)</strong><br>Oxygen is the central atom in H₂O. In ice, each oxygen is involved in four hydrogen bonds, using two lone pairs and two hydrogen atoms.'
+   : '<strong style="color:var(--cyan)">Hydrogen (H)</strong><br>Each water molecule has two hydrogen atoms. They participate in hydrogen bonding with oxygen atoms in neighboring water molecules.';
+ });
+});
+
+// Conceptual hydrogen-bond network builder
+let moleculeCount=3;
+const network=document.getElementById('bondNetwork');
+function drawNetwork(){
+ const positions=[[55,55],[160,100],[265,55],[55,145],[160,25],[265,145],[110,95],[215,95]];
+ const shown=positions.slice(0,moleculeCount);
+ let lines='';
+ for(let i=0;i<shown.length-1;i++) lines+=`<line x1="${shown[i][0]}" y1="${shown[i][1]}" x2="${shown[i+1][0]}" y2="${shown[i+1][1]}"/>`;
+ let circles=shown.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="19" fill="#e75b70"/><text x="${x}" y="${y+4}" text-anchor="middle">O</text>`).join('');
+ network.innerHTML=`<svg viewBox="0 0 320 180" role="img" aria-label="${moleculeCount} water molecules connected in a simplified hydrogen bond network">${lines}${circles}</svg>`;
+ document.getElementById('bondCount').textContent=`${moleculeCount} water molecules in this simplified model. Hydrogen bonds connect neighboring molecules.`;
+}
+document.getElementById('addBond').addEventListener('click',()=>{
+ if(moleculeCount<8)moleculeCount++;else moleculeCount=3;
+ drawNetwork();
+});
+document.getElementById('resetBond').addEventListener('click',()=>{moleculeCount=3;drawNetwork()});
+
+// Temperature explorer — schematic trend based on the textbook description
+const tempRange=document.getElementById('tempRange');
+function updateTemperature(){
+ const t=Number(tempRange.value);
+ document.getElementById('tempValue').textContent=`${t} K`;
+ const x=28+(t-273)/100*307;
+ // Approximate position along the drawn schematic curve, peaking near 277 K.
+ const peakX=28+(277-273)/100*307;
+ let y;
+ if(t<=277){y=90-(t-273)*16.25}
+ else {y=25+(t-277)*0.92}
+ y=Math.max(25,Math.min(105,y));
+ document.getElementById('tempDot').setAttribute('cx',x);
+ document.getElementById('tempDot').setAttribute('cy',y);
+ document.getElementById('tempMarker').setAttribute('x1',x);
+ document.getElementById('tempMarker').setAttribute('x2',x);
+ document.getElementById('tempMarker').setAttribute('y1',y);
+ let heading,description;
+ if(t<=273){heading='Melting point';description='At 273 K, ice melts. Its open lattice partly collapses, so the density increases as some spaces become occupied by water molecules.'}
+ else if(t<277){heading='Density is increasing';description='From 273 K toward 277 K, the collapse of the open ice-like structure dominates. Water becomes denser.'}
+ else if(t===277){heading='Maximum density';description='At approximately 277 K, water reaches its maximum density. This is the turning point in the textbook trend.'}
+ else{heading='Thermal expansion dominates';description='Above 277 K, thermal expansion becomes dominant. As temperature rises toward 373 K, the density of water decreases.'}
+ document.getElementById('tempHeading').textContent=heading;
+ document.getElementById('tempDescription').textContent=description;
+}
+tempRange.addEventListener('input',updateTemperature);updateTemperature();
+
+
+// Guided proton-transfer prediction simulator
+const scenarios=[
+ {reactants:'HCl + H₂O',hint:'A strong acid meets water',products:'H₃O⁺ + Cl⁻',donor:'HCl',waterRole:'accepts',explain:'Correct chemistry: HCl donates H⁺ and water accepts it, forming H₃O⁺ and Cl⁻. Water acts as a Brønsted base.'},
+ {reactants:'NH₃ + H₂O',hint:'Ammonia meets water',products:'NH₄⁺ + OH⁻',donor:'H₂O',waterRole:'donates',explain:'Correct chemistry: water donates H⁺ to NH₃, forming NH₄⁺ and OH⁻. Water acts as a Brønsted acid.'}
+];
+let scenarioIndex=0,prediction=null,revealed=false;
+function loadScenario(){
+ const s=scenarios[scenarioIndex];prediction=null;revealed=false;
+ document.getElementById('reactionStep').textContent=`Scenario ${scenarioIndex+1} of 2`;
+ document.querySelectorAll('[data-scenario]').forEach(b=>b.classList.toggle('active',Number(b.dataset.scenario)===scenarioIndex));
+ document.getElementById('reactants').textContent=s.reactants;
+ document.getElementById('reactantHint').textContent=s.hint;
+ document.getElementById('products').textContent='?';
+ document.getElementById('productHint').textContent='Reveal the proton transfer';
+ document.getElementById('transferBar').style.width='0%';
+ document.getElementById('transferFeedback').textContent='Choose your prediction first, then reveal the reaction.';
+ document.getElementById('revealTransfer').disabled=true;
+ document.querySelectorAll('[data-predict]').forEach(b=>b.classList.remove('active'));
+ document.getElementById('revealTransfer').textContent='Reveal reaction';
+}
+document.querySelectorAll('[data-scenario]').forEach(b=>b.addEventListener('click',()=>{scenarioIndex=Number(b.dataset.scenario);loadScenario()}));
+document.querySelectorAll('[data-predict]').forEach(b=>b.addEventListener('click',()=>{
+ if(revealed)return;
+ prediction=b.dataset.predict;
+ document.querySelectorAll('[data-predict]').forEach(x=>x.classList.toggle('active',x===b));
+ document.getElementById('revealTransfer').disabled=false;
+ document.getElementById('transferFeedback').textContent=`Your prediction: water ${prediction} a proton. Ready to check?`;
+}));
+document.getElementById('revealTransfer').addEventListener('click',()=>{
+ if(!prediction||revealed)return;
+ revealed=true;const s=scenarios[scenarioIndex];
+ document.getElementById('products').textContent=s.products;
+ document.getElementById('productHint').textContent=`H⁺ is donated by ${s.donor}`;
+ document.getElementById('transferBar').style.width='100%';
+ const correct=prediction===s.waterRole;
+ document.getElementById('transferFeedback').innerHTML=`<strong style="color:${correct?'var(--good)':'var(--bad)'}">${correct?'Correct prediction!':'Good try — here is the correct role.'}</strong><br>${s.explain}`;
+ document.getElementById('revealTransfer').disabled=true;
+ document.getElementById('revealTransfer').textContent='Reaction revealed';
+});
+document.getElementById('nextScenario').addEventListener('click',()=>{scenarioIndex=(scenarioIndex+1)%scenarios.length;loadScenario()});
+loadScenario();
+
+// Flip cards with mouse, touch, Enter and Space
+document.querySelectorAll('.flashcard').forEach(card=>{
+ const flip=()=>{const on=card.classList.toggle('flipped');card.setAttribute('aria-pressed',String(on))};
+ card.addEventListener('click',flip);
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+});
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
